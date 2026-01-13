@@ -1,3 +1,41 @@
+let instrumentos_name = ["guitarra",
+"flauta",
+"bajo",
+"piano",
+"saxofon",
+"acordeon",
+"armonica",
+"arpa",
+"bateria",
+"bombo",
+"clarinete",
+"gong",
+"guitarra electrica",
+"maracas",
+"oboe",
+"pandereta",
+"piano",
+"platillos",
+"quena",
+"tambor",
+"triangulo",
+"trombon",
+"trompa",
+"trompeta",
+"violin",
+"violonchelo",
+"xilofon",
+"contrabajo",
+"bongos",
+"fagot",
+"timbal",
+"tuba",
+"charango",
+"siku",
+"güiro",
+"cajon peruano",
+"caja"
+];
 $(function () {
 
 
@@ -10,7 +48,7 @@ let trofeos_ganados=[]
 
 //Pantalla inicial
     pantalla_ini = () => {
-        $("#pantallas").append(cont_pantalla_ini);
+        $("#pantalla_ini").show();
         $(".cont_pantallas").addClass("w3-animate-opacity");
         $("footer").append(credito)
         $("#usuName").keydown(() => {
@@ -32,7 +70,8 @@ let trofeos_ganados=[]
 
     //Pantalla saludo
     pantalla_great = (x) => {
-        $("#pantallas").empty().append(cont_pantalla_great)
+        $("#pantalla_ini").hide();
+        $("#pantalla_great").show();
         $(".cont_pantallas").addClass("w3-animate-opacity")
         $("#usuName_alt").val(x);
 
@@ -44,7 +83,12 @@ let trofeos_ganados=[]
 
     //Pantalla seleccionar juego
     pantalla_selectGame = () => {
-        $("#pantallas").empty().append(cont_pantalla_selectGame)
+        $("#pantalla_great").hide();
+        $("#pantalla_premios").hide();
+        $("#pantalla_gameLeer").hide();
+        $("#pantalla_gameEscuchar").hide();
+        $("#pantalla_gameEscribir").hide();
+        $("#pantalla_selectGame").show();
         $(".cont_pantallas").addClass("w3-animate-opacity")
         $("footer").empty()
         $(".btn_sect_game").on("click", (e) => {
@@ -64,7 +108,10 @@ let trofeos_ganados=[]
 
     //Pantalla informa puntos y trofeos
     pantalla_premios = (x) => {
-        $("#pantallas").empty().append(cont_pantalla_premios)
+        $("#pantalla_gameLeer").hide();
+        $("#pantalla_gameEscuchar").hide();
+        $("#pantalla_gameEscribir").hide();
+        $("#pantalla_premios").show();
         $(".cont_pantallas").addClass("w3-animate-opacity")
         $("#usuName_alt").val(x);
         $("#puntaje").append(puntaje, " puntos")
@@ -180,7 +227,8 @@ let trofeos_ganados=[]
     pantalla_gameLeer = () => {
 
 
-        $("#pantallas").empty().append(cont_pantalla_gameLeer)
+        $("#pantalla_selectGame").hide();
+        $("#pantalla_gameLeer").show();
         $(".cont_pantallas").addClass("w3-animate-opacity")
 
         darContenido = (y) => {
@@ -313,7 +361,8 @@ let trofeos_ganados=[]
     pantalla_gameEscuchar = () => {
 
 
-        $("#pantallas").empty().append(cont_pantalla_gameEscuchar)
+        $("#pantalla_selectGame").hide();
+        $("#pantalla_gameEscuchar").show();
         $(".cont_pantallas").addClass("w3-animate-opacity")
 
         darContenido2 = (y) => {
@@ -439,7 +488,8 @@ let trofeos_ganados=[]
     pantalla_gameEscribir = () => {
 
 
-        $("#pantallas").empty().append(cont_pantalla_gameEscribir)
+        $("#pantalla_selectGame").hide();
+        $("#pantalla_gameEscribir").show();
         $(".cont_pantallas").addClass("w3-animate-opacity")
         $("#input_respuesta").focus()
 
@@ -545,3 +595,7 @@ let trofeos_ganados=[]
 //lograr que no repita los instrumentos en un mismo juego, inlcuirlos en una variable para verificar por include() tal como hago con el sorteo. incluso desde allí mismo puedo hacerlo.
 //tendria que usar, en vez de instrumentos_name la actual_instrumentos_name o que en actual
 //lo que incluya no sea [y] sino el nombre del  instrumento
+resultado_msg_OK=`<img src="positive-vote.png"  alt="">`;
+resultado_msg_bad=`<img src="negative-vote.png" width="64"alt="">`
+trofeo=`<img src="trofeo.png" alt="trofeo">`
+credito=`<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Licencia Creative Commons" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" property="dct:title">Musical</span> por <span xmlns:cc="http://creativecommons.org/ns#" property="cc:attributionName">Martín Pachetta</span> se distribuye bajo una <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Licencia Creative Commons Atribución-CompartirIgual 4.0 Internacional</a><br/>Icons from <a href="https://www.flaticon.com/" title="Flaticon"> www.flaticon.com</a>`
